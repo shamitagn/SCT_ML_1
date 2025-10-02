@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+    <style>
+        body { background-color: #121212; color: white; font-family: Arial, sans-serif; text-align: center; }
+        .box { margin: 50px auto; padding: 30px; background: #1e1e1e; border-radius: 12px; width: 80%; box-shadow: 0 0 15px rgba(128,0,128,0.5); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid purple; padding: 12px; text-align: center; }
+        th { background-color: purple; color: white; }
+        td { background-color: #2a2a2a; color: white; }
+        h2 { color: #bb86fc; }
+        a { color: #bb86fc; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Your Past Predictions</h2>
+        <table>
+            <tr>
+                <th>Sq. Ft</th>
+                <th>Bedrooms</th>
+                <th>Bathrooms</th>
+                <th>Price (₹)</th>
+                <th>Predicted On</th>
+            </tr>
+            {% for h in history %}
+            <tr>
+                <td>{{ h.area }}</td>
+                <td>{{ h.bedrooms }}</td>
+                <td>{{ h.bathrooms }}</td>
+                <td>₹ {{ h.price }}</td>
+                <td>{{ h.time }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <a href="/">← Back to Home</a>
+    </div>
+</body>
+</html>

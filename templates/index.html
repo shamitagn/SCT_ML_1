@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <style>
+        body { background-color: #121212; color: white; text-align: center; font-family: Arial, sans-serif; }
+        .box { margin: 50px auto; padding: 30px; background: #1e1e1e; border-radius: 12px; width: 50%; box-shadow: 0 0 15px rgba(128,0,128,0.5); }
+        input, select { 
+            padding: 12px; 
+            margin: 12px; 
+            width: 80%; 
+            border: 2px solid purple; 
+            border-radius: 8px; 
+            background: #2a2a2a; 
+            color: white; 
+        }
+        input:focus { outline: none; border-color: #bb86fc; }
+        button { 
+            padding: 12px 24px; 
+            margin-top: 20px; 
+            background: purple; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        button:hover { background: #bb86fc; color: black; }
+        h2 { color: #bb86fc; }
+        a { color: #bb86fc; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Enter House Details</h2>
+        <form action="/predict" method="post">
+            <input type="number" name="area" placeholder="Area (sqft)" required><br>
+            <input type="number" name="bedrooms" placeholder="Bedrooms" required><br>
+            <input type="number" name="bathrooms" placeholder="Bathrooms" required><br>
+            <button type="submit">Predict Price</button>
+        </form>
+        <br>
+        <a href="/history">View History</a>
+    </div>
+</body>
+</html>

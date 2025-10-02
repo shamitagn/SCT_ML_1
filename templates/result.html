@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body { background-color: #121212; color: white; text-align: center; font-family: Arial, sans-serif; }
+        .box { margin: 50px auto; padding: 30px; background: #1e1e1e; border-radius: 12px; width: 50%; box-shadow: 0 0 15px rgba(128,0,128,0.5); }
+        button { padding: 12px 24px; margin-top: 20px; background: purple; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #bb86fc; color: black; }
+        h2 { color: #bb86fc; }
+        h1 { color: purple; }
+        h3 { color: #bb86fc; }
+        canvas { margin-top: 20px; }
+        a { text-decoration: none; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="box">
+        <h2>Predicted House Price</h2>
+        <h1>₹ {{ prediction }}</h1>
+        <h3>Price Prediction Chart</h3>
+        <canvas id="chart" width="400" height="200"></canvas>
+        <script>
+            const ctx = document.getElementById('chart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Area', 'Bedrooms', 'Bathrooms'],
+                    datasets: [{
+                        label: 'Predicted Price',
+                        data: [{{ prediction }}, {{ prediction_high }}, {{ prediction_low }}],
+                        borderColor: 'purple',
+                        backgroundColor: '#bb86fc',
+                        fill: false,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { ticks: { color: '#bb86fc' } },
+                        y: { ticks: { color: '#bb86fc' } }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#bb86fc' } }
+                    }
+                }
+            });
+        </script>
+        <br>
+        <a href="/"><button>Predict Again</button></a>
+        <a href="/history"><button>View History</button></a>
+    </div>
+</body>
+</html>
